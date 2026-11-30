@@ -15,7 +15,21 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 add_executable(minikv_server
 	apps/minikv_server.cpp
+    src/event_loop.cpp
+    src/connection.cpp
+    src/socket_utils.cpp
 )
+
+
+target_include_directories(minikv_server PRIVATE
+    include
+    include/net
+    include/minikv
+)
+
+
+find_package(Threads REQUIRED)
+target_link_libraries(minikv_server PRIVATE Threads::Threads)
 
 if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
     target_compile_options(minikv_server PRIVATE

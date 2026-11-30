@@ -5,7 +5,7 @@
 #include <stdexcept>
 #include <unistd.h>
 #include <iostream>
-
+#include <sys/eventfd.h>
 
 Eventloop::Eventloop():epoll_fd_(-1), running_(false),events_(64) ,wakeup_fd_(-1)//构造函数, epoll create
 {
@@ -132,7 +132,7 @@ void Eventloop :: handle_wakeup()
 
 void Eventloop :: do_pending_tasks()
 {
-    std::vector<task> tasks;
+    std::vector<Task> tasks;
     {
         std::lock_guard<std::mutex> lock(pending_mutex_);
         tasks.swap(pending_tasks_);
