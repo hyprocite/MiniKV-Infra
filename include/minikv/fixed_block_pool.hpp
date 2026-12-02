@@ -1,7 +1,7 @@
 #include <optional>
 #include <cstddef>
 #include <limits>
-using BlockId = std::uint8_t;
+using BlockId = std::size_t;
 using StoragePtr  = std::unique_ptr<std::byte[], AlignedDeleter>
 
 inline bool will_add_overflow(std::size_t a, std::size_t b) noexcept {
@@ -143,5 +143,5 @@ class FixedBlockMemoryPool
 
         StoragePtr storage_;
         std::vector<BlockId> free_list_;
-        std::vector<BlockId> allocated_;
+        std::vector<std::uint8_t> allocated_;
 };
